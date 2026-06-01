@@ -1,0 +1,41 @@
+-- Inserindo cliente para teste
+
+INSERT INTO CLIENTES(
+NOME,
+PESSOA_FISICA,
+CPF_CNPJ,
+TELEFONE, 
+EMAIL
+)
+
+VALUES(
+'EDUARDO TESTE',
+TRUE,
+'123.456.789-00',
+'+55 (11) 99999-9999',
+'emaildeteste@gmail.com'
+);
+
+-- Inserindo endereço do cliente
+
+INSERT INTO ENDERECO(
+CEP,
+LOGRADOURO,
+NUMERO,
+COMPLEMENTO,
+BAIRRO,
+ESTADO,
+CIDADE,
+ID_CLIENTE
+)
+
+VALUES(
+'132456-789',	
+'Rua para teste',
+'123',
+'Casa',
+'Centro',
+'SP',
+'Jundiaí',
+(SELECT ID FROM CLIENTES WHERE CPF_CNPJ = '123.456.789-00')
+);
